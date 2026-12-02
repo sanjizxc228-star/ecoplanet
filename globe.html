@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Жер шары — ауа райы, уақыт және климат | EcoPlanet</title>
+  <meta name="description" content="Интерактивті 3D Жер шары: нүктені басып, ауа райын, жергілікті уақытты, ауа сапасын және климат өзгерісін көріңіз.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+    <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" class="nav" aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="globe.html">Жер шары</a>
+      <a href="monitoring.html">Мониторинг</a>
+      <a href="waste.html">Қалдықтар</a>
+    </nav>
+  </header>
+
+  <main class="globe-layout">
+    <h1 class="sr-only">Интерактивті Жер шары</h1>
+    <aside class="photo-col" id="photos" aria-label="Қала суреттері">
+      <div class="photos-head">
+        <h2>📸 Суреттер</h2>
+        <button class="chip" type="button" id="photoStory" hidden>▶ Story</button>
+      </div>
+      <p class="photo-place" id="photoPlace" hidden></p>
+      <div class="photo-hint" id="photoHint">
+        <span>🖼️</span>
+        <p>Қала, ауыл не елді іздеңіз немесе Жер шарынан нүктені басыңыз — суреттері осы жерде шығады.</p>
+      </div>
+      <div class="photo-rail" id="photoRail" tabindex="0" hidden></div>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div id="globeViz"></div>
+      <canvas id="fx" role="img" aria-label="Ауа райы эффектілері"></canvas>
+      <div class="stage-top" id="cityChips">
+        <form class="stage-search" id="placeSearch" role="search">
+          <input id="placeInput" type="search" placeholder="Қала, ауыл не ел… (мысалы: Akshi, Алматы)" aria-label="Қала не елді іздеу" autocomplete="off">
+          <button class="chip" type="submit" aria-label="Іздеу">🔍</button>
+          <ul id="placeSuggest" class="suggest" role="listbox" aria-label="Ұсыныстар" hidden></ul>
+        </form>
+        <p class="search-msg" id="searchMsg" role="status" hidden></p>
+      </div>
+
+      <section class="rain-lab" id="rainLab" aria-label="Жаңбыр демосы">
+        <h2>🌧️ Rain Lab <small>демо-режим</small></h2>
+        <button class="rain-main" type="button" id="rainToggle" aria-pressed="false">▶ Жаңбыр демосын қосу</button>
+        <div class="rain-ctrl" id="rainCtrl" hidden>
+          <div class="rain-meter" id="rainMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="rain-level"><span>Қарқын: <b id="rainLevelNo">1</b>/5</span><b id="rainLevelName">Жаңбыр</b></div>
+          <div class="rain-btns">
+            <button class="chip" type="button" id="rainLess">− Азайту</button>
+            <button class="chip" type="button" id="rainMore">＋ Күшейту</button>
+            <button class="chip bolt wide" type="button" id="rainBolt" aria-pressed="false">⚡ Найзағай қосу</button>
+            <button class="chip" type="button" id="rainSound" aria-pressed="false">🔇 Дыбыс</button>
+            <button class="chip" type="button" id="rainStop">■ Тоқтату</button>
+          </div>
+        </div>
+      </section>
+      <div class="stage-bottom">
+        <div class="fx-bar" id="fxBar">
+          <span>Эффектті сынау:</span>
+          <button class="chip" type="button" data-fx="clear">☀️ Ашық</button>
+          <button class="chip" type="button" data-fx="clouds">☁️ Бұлт</button>
+          <button class="chip" type="button" data-fx="rain">🌧️ Жаңбыр</button>
+          <button class="chip" type="button" data-fx="storm">⛈️ Найзағай</button>
+          <button class="chip" type="button" data-fx="snow">❄️ Қар</button>
+          <button class="chip" type="button" data-fx="fog">🌫️ Тұман</button>
+        </div>
+        <div class="fx-bar">
+          <button class="chip" type="button" id="btnRotate">⏸ Айналуды тоқтату</button>
+          <button class="chip" type="button" id="btnReset">↩ Бүкіл Жер</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel" aria-live="polite">
+      <div id="hint" class="hint">
+        <p><b>Жер шарын айналдырыңыз</b> (тінтуірді басып сүйреңіз), дөңгелекпен жақындатыңыз.</p>
+        <p>Кез келген нүктені басыңыз: камера сол аймаққа ұшады, ауа райы мен жергілікті уақыт көрінеді. Жаңбыр жауса, экранда тамшылар ағады.</p>
+        <p>Жылдам бастау үшін жоғарыдағы қалалардың бірін таңдаңыз.</p>
+      </div>
+
+      <div id="placeCard" hidden>
+        <h2 id="placeName">…</h2>
+        <p id="placeCoords" class="muted"></p>
+
+
+        <div class="clock">
+          <div id="localTime" class="time-big">--:--:--</div>
+          <div id="localDate" class="muted"></div>
+          <div id="timeDiff" class="diff"></div>
+        </div>
+
+        <div class="wx-now">
+          <div id="wxIcon" class="wx-icon">…</div>
+          <div>
+            <div id="wxTemp" class="wx-temp">--</div>
+            <div id="wxLabel" class="muted"></div>
+          </div>
+        </div>
+
+        <dl class="metrics">
+          <div><dt>Сезілетіні</dt><dd id="mFeels">–</dd></div>
+          <div><dt>Ылғалдылық</dt><dd id="mHum">–</dd></div>
+          <div><dt>Жел</dt><dd id="mWind">–</dd></div>
+          <div><dt>Жауын-шашын</dt><dd id="mPrec">–</dd></div>
+          <div><dt>Қысым</dt><dd id="mPress">–</dd></div>
+          <div><dt>Бұлттылық</dt><dd id="mCloud">–</dd></div>
+          <div><dt>Ауа сапасы (AQI)</dt><dd id="mAqi">–</dd></div>
+          <div><dt>PM2.5</dt><dd id="mPm">–</dd></div>
+        </dl>
+
+        <h3>Климат өзгерісі: орташа жылдық температура</h3>
+        <canvas id="climateChart" width="640" height="320" role="img" aria-label="1980–2024 жылдардағы орташа жылдық температура диаграммасы"></canvas>
+        <p id="climateNote" class="muted"></p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="js/common.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/weather-fx.js"></script>
+  <script src="js/climate-chart.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

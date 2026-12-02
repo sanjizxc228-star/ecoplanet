@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoPlanet — экология және қоршаған ортаны қорғау</title>
+  <meta name="description" content="Экологиялық мониторинг, қалдықтарды басқару және климаттық өзгерістер: интерактивті Жер шары, ауа сапасы, ИИ көмекші.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+    <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" class="nav" aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="globe.html">Жер шары</a>
+      <a href="monitoring.html">Мониторинг</a>
+      <a href="waste.html">Қалдықтар</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero2" aria-labelledby="heroTitle">
+      <canvas id="heroBg" class="hero-bg" aria-hidden="true"></canvas>
+      <span class="aurora a1"></span><span class="aurora a2"></span>
+      <div class="hero2-inner">
+        <div class="hero2-copy">
+          <span class="eyebrow"><i class="pulse"></i>Тірі деректер · ауа райы · ауа сапасы · климат</span>
+          <h1 id="heroTitle">Планета жағдайын <em class="grad-text">өз көзіңмен</em> көр: ауа, қалдық, климат</h1>
+          <p class="lead">Жер шарын айналдырып, кез келген нүктені басыңыз: сол жердегі ауа райы, жергілікті уақыт, ауа сапасы және соңғы 45 жылдағы жылыну бірден ашылады.</p>
+          <div class="cta">
+            <a class="btn btn-primary big" href="globe.html">Жерді зерттеу →</a>
+            <a class="btn btn-ghost big" href="monitoring.html">Ауа сапасын тексеру</a>
+          </div>
+          <ul class="hero-kpis">
+            <li><b id="kpiAqi">…</b><span>Алматы AQI қазір</span></li>
+            <li><b>45 жыл</b><span>климат тарихы</span></li>
+            <li><b>3D</b><span>интерактивті Жер</span></li>
+          </ul>
+        </div>
+        <div class="hero-globe" id="heroGlobeWrap">
+          <div class="hero-orb" role="img" aria-label="Жер планетасының иллюстрациясы"></div>
+          <div id="heroGlobe"></div>
+          <span class="orb-tag" style="left:-2%;top:16%">📍 Алматы <b id="orbAqi">AQI …</b></span>
+          <span class="orb-tag t2" style="right:-2%;bottom:16%">☁️ CO₂ <b>420+ ppm</b></span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#facts" aria-label="Төмен қарай">↓</a>
+    </section>
+
+    <div class="marquee" aria-label="Қысқаша деректер">
+      <div class="marquee-track">
+        <span><b>420+ ppm</b> CO₂ атмосферада</span><span><b>+1,2 °C</b> ғаламдық жылыну</span><span><b>2 млрд т</b> қалдық жылына</span><span><b>8 млн т</b> пластик мұхитқа</span><span><b>~450 жыл</b> пластик бөтелке ыдырауы</span><span><b>15 мкг/м³</b> PM2.5 ДДҰ тәуліктік нормасы</span>
+        <span aria-hidden="true"><b>420+ ppm</b> CO₂ атмосферада</span><span aria-hidden="true"><b>+1,2 °C</b> ғаламдық жылыну</span><span aria-hidden="true"><b>2 млрд т</b> қалдық жылына</span><span aria-hidden="true"><b>8 млн т</b> пластик мұхитқа</span><span aria-hidden="true"><b>~450 жыл</b> пластик бөтелке ыдырауы</span><span aria-hidden="true"><b>15 мкг/м³</b> PM2.5 ДДҰ тәуліктік нормасы</span>
+      </div>
+    </div>
+
+    <section class="section stories-sec reveal" aria-labelledby="storiesTitle">
+      <span class="kicker">Stories</span>
+      <h2 id="storiesTitle">Бүгінгі эко-story</h2>
+      <div class="story-row" id="storyRow"></div>
+    </section>
+
+    <section id="facts" class="section reveal">
+      <span class="kicker">Сандармен</span>
+      <h2>Мәселенің ауқымы</h2>
+      <p class="lead">Төрт көрсеткіш (шамамен, ашық көздерден).</p>
+      <div class="stats">
+        <div class="stat"><div class="num"><span data-count="420">0</span><span class="unit"> ppm</span></div><p>Атмосферадағы CO₂ концентрациясы — индустрияға дейінгі ~280 ppm-ге қарсы.</p></div>
+        <div class="stat"><div class="num"><span data-count="1.2" data-decimals="1">0</span><span class="unit"> °C</span></div><p>Өнеркәсіпке дейінгі дәуірмен салыстырғанда ғаламдық жылыну (шамамен).</p></div>
+        <div class="stat"><div class="num"><span data-count="2">0</span><span class="unit"> млрд т</span></div><p>Әлемде жыл сайын пайда болатын қатты тұрмыстық қалдық (World Bank).</p></div>
+        <div class="stat"><div class="num"><span data-count="8">0</span><span class="unit"> млн т</span></div><p>Жыл сайын мұхитқа түсетін пластик (бағалау).</p></div>
+      </div>
+    </section>
+
+    <div class="band">
+      <section class="section reveal">
+        <span class="kicker">Тікелей эфир</span>
+        <h2>Қазір ауа қандай?</h2>
+        <p class="lead">Қазақстан қалаларындағы ауа сапасы индексі (European AQI), деректер Open-Meteo-дан тікелей жүктеледі.</p>
+        <div id="liveAqi" class="grid cols-4" aria-live="polite">
+          <p class="muted">Жүктелуде…</p>
+        </div>
+        <p style="margin-top:1rem"><a href="monitoring.html">Басқа қала не елді іздеу →</a></p>
+      </section>
+    </div>
+
+    <section class="section reels-sec reveal" aria-labelledby="reelsTitle">
+      <div class="reels-grid">
+        <div>
+          <span class="kicker">Reels</span>
+          <h2 id="reelsTitle">Қысқа, анық, жанды</h2>
+          <p class="lead">Төменге сырғытыңыз: смог, пластик, CO₂, Арал. Екі рет шертсеңіз ❤ қоюға болады. Фондар: нақты деректерге сай жасалған тірі симуляциялар.</p>
+          <ul class="reel-tips"><li>⬆️⬇️ Сырғыту немесе пернетақта көрсеткілері</li><li>❤ Қос шерту — ұнату</li><li>🔖 Сақтау браузерде қалады</li></ul>
+        </div>
+        <div id="reels"></div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <span class="kicker">Зерттеу</span>
+      <h2>Үш бағыт</h2>
+      <div class="grid cols-3">
+        <a class="card card-link spot feature f1" href="monitoring.html"><span class="no">01</span><h3>Экологиялық мониторинг</h3><p>Қала не елдің атын жазыңыз: дрон бейнесі сол жерге «ұшады», ауа сапасы көрінеді. PM2.5, PM10, NO₂ және ДДҰ нормасымен салыстыру.</p><span class="more">Мониторингке өту →</span></a>
+        <a class="card card-link spot feature f2" href="waste.html"><span class="no">02</span><h3>Қалдықтарды басқару</h3><p>Ластанған жағажайлар үстінен дрон бейнесі, сұрыптау ойыны, калькулятор және заттардың ыдырау уақыты.</p><span class="more">Қалдықтарға өту →</span></a>
+        <a class="card card-link spot feature f3" href="globe.html"><span class="no">03</span><h3>Климат және ауа райы</h3><p>Жер шары, 1980–2024 температура графигі және жаңбыр мен найзағайдың демо-режимі.</p><span class="more">Жерді ашу →</span></a>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <span class="kicker">Біздің елде</span>
+      <h2>Қазақстандағы экологиялық мәселелер</h2>
+      <div class="grid cols-3">
+        <article class="card issue"><div class="art aral" role="img" aria-label="Арал теңізінің қысқаруы"></div><div class="body"><h3>Арал теңізі</h3><p>Жарты ғасырда теңіз ауданы күрт қысқарды. Солтүстік Арал бөгеті суды ішінара қайтарды — табысты қалпына келтіру мысалы.</p></div></article>
+        <article class="card issue"><div class="art smog" role="img" aria-label="Қалалық смог"></div><div class="body"><h3>Қалалардағы смог</h3><p>Қыста Алматы мен басқа қалаларда жылыту мен көлік шығарындылары ауа сапасын нашарлатады. Мониторинг беті нақты индексті көрсетеді.</p></div></article>
+        <article class="card issue"><div class="art recycle" role="img" aria-label="Қайта өңдеу"><span>♻️</span></div><div class="body"><h3>Қалдықтарды қайта өңдеу</h3><p>Қалдықтың үлкен бөлігі әлі де полигондарға барады. Бөлек жинау мен сұрыптау — ең қолжетімді шешім.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <span class="kicker">Іс-қимыл</span>
+      <h2>Бүгін не істей аламын?</h2>
+      <ul class="tip-list">
+        <li><strong>Қалдықты бөлек жина</strong>Қағаз, пластик, шыны, металды бөлек салсаң, қайта өңдеу мүмкіндігі артады.</li>
+        <li><strong>Қысқа жолға — жаяу немесе велосипед</strong>Көлік шығарындылары қалалық ауаның негізгі ластаушысы.</li>
+        <li><strong>Бір реттік пакетті ауыстыр</strong>Қайта қолданылатын сөмке жылына жүздеген пакетті үнемдейді.</li>
+        <li><strong>Электр қуатын үнемде</strong>Қолданылмайтын құрылғыны өшір, LED шамдарға ауыс.</li>
+        <li><strong>Тамақты ысырап етпе</strong>Тамақ қалдығы полигонда метан бөледі. Органиканы компостқа бер.</li>
+        <li><strong>Хабарла</strong>Заңсыз қоқыс үйіндісін көрсең, мониторинг бетіндегі форма арқылы хабарла.</li>
+      </ul>
+    </section>
+
+    <section class="cta-band reveal">
+      <h2>Планета — біздің ортақ үйіміз</h2>
+      <p>Жер шарын айналдырыңыз, ауа сапасын тексеріңіз, жаңбыр мен найзағайды сынап көріңіз.</p>
+      <div class="cta">
+        <a class="btn btn-primary big" href="globe.html">Жер шарына өту</a>
+        <a class="btn btn-ghost big" href="waste.html">Дрон бейнесін көру</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+          <p class="muted" style="margin-top:.6rem">© 2026 EcoPlanet — оқу жобасы: экология және қоршаған ортаны қорғау.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Төменгі мәзір">
+          <a href="globe.html">Жер шары</a>
+          <a href="monitoring.html">Мониторинг</a>
+          <a href="waste.html">Қалдықтар</a>
+        </nav>
+      </div>
+      <p>Деректер көздері: Open-Meteo (ауа райы, ауа сапасы, ERA5 климат тарихы), BigDataCloud, NOAA, WMO, World Bank.</p>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/globe.gl"></script>
+  <script src="js/common.js"></script>
+  <script src="js/drone.js"></script>
+  <script src="js/scene-city.js"></script>
+  <script src="js/scene-beach.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/social.js"></script>
+  <script src="js/reels.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

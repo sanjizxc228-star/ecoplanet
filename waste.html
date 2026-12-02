@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Қалдықтарды басқару | EcoPlanet</title>
+  <meta name="description" content="Қалдықты сұрыптау ойыны, қалдық калькуляторы және заттардың ыдырау уақыты.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+    <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" class="nav" aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="globe.html">Жер шары</a>
+      <a href="monitoring.html">Мониторинг</a>
+      <a href="waste.html">Қалдықтар</a>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <header class="page-head">
+      <span class="kicker">Қалдықтар</span>
+      <h1>Қалдықтарды басқару</h1>
+      <p class="lead">Дрон жағажайлар үстінен ұшады: ластанған су мен жағалау жақыннан көрінеді. Содан кейін сұрыптауды үйреніп, өз қалдығыңызды есептеңіз.</p>
+    </header>
+
+    <section class="cine" id="beachCine" aria-label="Жағажайлар үстінен дрон бейнесі">
+      <div class="cine-stage">
+        <canvas id="beachCanvas" role="img" aria-label="Ластанған жағажайлар үстінен ұшатын дрон бейнесі (симуляция)"></canvas>
+        <div class="cine-hud">
+          <div class="hud-row">
+            <span class="rec"><i></i>REC <span id="cineTime">00:00</span></span>
+            <div class="hud-stats"><span>ALT <b id="hudAlt">120</b> м</span><span>SPD <b>11</b> м/с</span></div>
+          </div>
+          <div class="cine-title">
+            <div id="cineName" class="cine-name">Манила, Филиппиндер</div>
+            <div id="cineSub" class="cine-sub">…</div>
+            <p id="cineBlurb" class="cine-blurb"></p>
+          </div>
+        </div>
+      </div>
+      <div class="cine-bar">
+        <button class="cine-btn" type="button" id="cinePlay" aria-label="Бейнені тоқтату">❚❚</button>
+        <div class="chapters" id="chapters" role="group" aria-label="Кадрлар"></div>
+        <a class="btn btn-primary small" href="#solution">Қалай шешеміз? ↓</a>
+        <p class="cine-note">Иллюстрациялық симуляция, нақты түсірілім емес: ластанудың типтік түрлері көрсетілген.</p>
+      </div>
+    </section>
+
+    <div class="stack" style="margin-top:1.4rem">
+      <section class="card" aria-labelledby="gameTitle">
+        <h2 id="gameTitle">Сұрыптау ойыны</h2>
+        <p class="muted">Затты сәйкес жәшікке басыңыз немесе сүйреп апарыңыз.</p>
+        <div class="game-hud">
+          <span>Раунд: <b id="gRound">1</b>/10</span>
+          <span>Ұпай: <b id="gScore">0</b></span>
+          <span>Серия: <b id="gStreak">0</b></span>
+          <span>Рекорд: <b id="gBest">0</b></span>
+        </div>
+        <div class="game-stage">
+          <div id="gItem" class="game-item" draggable="true" role="img" aria-label="Сұрыпталатын зат">🍌</div>
+          <p id="gName" class="lead" style="margin:.6rem auto"></p>
+        </div>
+        <div id="bins" class="bins"></div>
+        <p id="gFeedback" class="status" role="status"></p>
+        <button id="gRestart" type="button" class="btn btn-ghost small">Қайта бастау</button>
+      </section>
+
+      <section class="card" aria-labelledby="calcTitle">
+        <h2 id="calcTitle">Қалдық калькуляторы</h2>
+        <p class="muted">Аптасына қанша қалдық шығаратыныңызды енгізіңіз (кг). Коэффициенттер шамамен, оқу мақсатында.</p>
+        <form id="calcForm">
+          <div class="form-grid">
+            <label class="field"><span>📄 Қағаз, кг/апта</span><input type="number" min="0" max="500" step="0.1" value="1.5" data-type="paper"></label>
+            <label class="field"><span>🧴 Пластик, кг/апта</span><input type="number" min="0" max="500" step="0.1" value="1" data-type="plastic"></label>
+            <label class="field"><span>🍾 Шыны, кг/апта</span><input type="number" min="0" max="500" step="0.1" value="0.8" data-type="glass"></label>
+            <label class="field"><span>🥫 Металл, кг/апта</span><input type="number" min="0" max="500" step="0.1" value="0.3" data-type="metal"></label>
+            <label class="field"><span>🍂 Органика, кг/апта</span><input type="number" min="0" max="500" step="0.1" value="3" data-type="organic"></label>
+          </div>
+          <label class="field"><span>Қайта өңдеуге/компостқа берілетін үлес: <output id="shareOut">50</output>%</span><input type="range" id="share" min="0" max="100" value="50"></label>
+        </form>
+        <div class="grid cols-3">
+          <div class="pollutant"><div class="name">Жылдық қалдық</div><div class="result-big" id="rYear">0 кг</div></div>
+          <div class="pollutant"><div class="name">CO₂ үнемі (шамамен)</div><div class="result-big" id="rCo2">0 кг</div></div>
+          <div class="pollutant"><div class="name">Автокөлікпен жүру баламасы</div><div class="result-big" id="rKm">0 км</div></div>
+        </div>
+        <div class="row" style="margin-top:1rem">
+          <button class="btn btn-primary" type="button" id="btnSaveLog">Апталық деректі журналға сақтау</button>
+        </div>
+        <p id="logStatus" class="status" role="status"></p>
+        <h3>Менің журналым (барлығы, кг)</h3>
+        <div id="totals" class="rows"></div>
+      </section>
+
+      <section class="card" aria-labelledby="decayTitle">
+        <h2 id="decayTitle">Қанша уақытта ыдырайды?</h2>
+        <p class="muted">Шамамен бағалар, жағдайға байланысты өзгереді.</p>
+        <div class="grid cols-4">
+          <div class="decay"><div class="e">🍌</div><div>Банан қабығы</div><div class="t">2–5 апта</div></div>
+          <div class="decay"><div class="e">📰</div><div>Газет</div><div class="t">~6 апта</div></div>
+          <div class="decay"><div class="e">🥫</div><div>Алюминий банка</div><div class="t">80–200 жыл</div></div>
+          <div class="decay"><div class="e">🧴</div><div>Пластик бөтелке</div><div class="t">~450 жыл</div></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="solution" id="solution" aria-labelledby="solTitle">
+      <span class="kicker">Шешім</span>
+      <h2 id="solTitle">Мәселені қалай шешеміз?</h2>
+      <p class="lead">Жағажайдағы қоқыстың көбі — біздің өз қалдығымыз. Бірақ жағалауды тазартуға болады: бейнеде еріктілер мен техника жағажайды қалай тазартатыны көрсетілген. Бастау түймесін басыңыз.</p>
+
+      <div class="cine" id="cleanCine">
+        <div class="cine-stage">
+          <canvas id="cleanCanvas" role="img" aria-label="Жағажайды тазалау бейнесі (симуляция)"></canvas>
+          <div class="cine-hud">
+            <div class="hud-row">
+              <span class="rec"><i></i>REC <span id="cleanTime">00:00</span></span>
+              <div class="hud-stats"><span>ALT <b id="cleanAlt">110</b> м</span><span>SPD <b>9</b> м/с</span></div>
+            </div>
+            <div class="hud-bottom">
+              <div class="hud-row hud-end">
+                <div class="cine-title">
+                  <div class="cine-name">Жағажайды тазалау</div>
+                  <div id="cleanSub" class="cine-sub">Ластанған жағалау · тазалауға дейін</div>
+                </div>
+                <div class="cine-aqi" id="cleanCount" hidden>Жиналды <b id="cleanKg">0</b> кг <span>(симуляция)</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="start-overlay btn btn-primary big" type="button" id="cleanStart">▶ Жағажайды тазалауды бастау</button>
+        </div>
+        <div class="cine-bar">
+          <button class="cine-btn" type="button" id="cleanPlay" aria-label="Бейнені тоқтату" disabled>❚❚</button>
+          <button class="btn btn-ghost small" type="button" id="cleanRestart" disabled>↺ Қайта көру</button>
+          <p class="cine-note">Иллюстрациялық симуляция: еріктілер, жағажай тазалайтын трактор және қайық қоқыс жинайды.</p>
+        </div>
+      </div>
+
+      <div class="grid cols-4 sol-steps">
+        <article class="card step-card"><div class="e">🧺</div><h3>Өз қоқысыңды өзіңмен ал</h3><p>Демалып болған соң бөтелке, пакет, қаптаманы қалдырмай, жақын жәшікке тастаңыз.</p></article>
+        <article class="card step-card"><div class="e">♻️</div><h3>Бөлек жина</h3><p>Пластик, шыны, металл мен қағазды бөлек салыңыз: оларды қайта өңдеуге болады.</p></article>
+        <article class="card step-card"><div class="e">🤝</div><h3>Тазалау акциясына қосыл</h3><p>Ерікті топтармен жағалауды бірге тазалаңыз: көпшілік болып жұмыс істесе, қоқыс тез жиналады.</p></article>
+        <article class="card step-card"><div class="e">🛍️</div><h3>Бір реттік пластикті азайт</h3><p>Қайта қолданылатын бөтелке мен сөмке — ең қарапайым жол: қоқыс шықпаса, жинаудың да қажеті жоқ.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+          <p class="muted" style="margin-top:.6rem">© 2026 EcoPlanet — оқу жобасы: экология және қоршаған ортаны қорғау.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Төменгі мәзір">
+          <a href="globe.html">Жер шары</a>
+          <a href="monitoring.html">Мониторинг</a>
+          <a href="waste.html">Қалдықтар</a>
+        </nav>
+      </div>
+      <p>Деректер көздері: Open-Meteo (ауа райы, ауа сапасы, ERA5 климат тарихы), BigDataCloud, NOAA, WMO, World Bank.</p>
+    </div>
+  </footer>
+  <script src="js/common.js"></script>
+  <script src="js/drone.js"></script>
+  <script src="js/scene-beach.js"></script>
+  <script src="js/waste-video.js"></script>
+  <script src="js/waste-clean.js"></script>
+  <script src="js/waste.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

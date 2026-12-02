@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Экологиялық мониторинг | EcoPlanet</title>
+  <meta name="description" content="Кез келген қаладағы ауа сапасы және экологиялық бұзушылық туралы хабарлама жіберу.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Montserrat:wght@700;800&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+    <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="nav">☰</button>
+    <nav id="nav" class="nav" aria-label="Негізгі мәзір">
+      <a href="index.html">Басты бет</a>
+      <a href="globe.html">Жер шары</a>
+      <a href="monitoring.html">Мониторинг</a>
+      <a href="waste.html">Қалдықтар</a>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <header class="page-head">
+      <span class="kicker">Мониторинг</span>
+      <h1>Экологиялық мониторинг</h1>
+      <p class="lead">Қала не елдің атын жазыңыз: дрон бейнесі сол жерге «ұшады», ал ауа сапасы нақты уақытта көрінеді. Бұзушылық байқасаңыз, хабарлама қалдырыңыз.</p>
+    </header>
+
+    <section class="cine" id="cine" aria-label="Дрон бейнесі">
+      <div class="cine-stage" id="cineStage">
+        <canvas id="cityCanvas" role="img" aria-label="Қала үстінен ұшатын дрон бейнесі (симуляция)"></canvas>
+        <div class="cine-hud">
+          <div class="hud-row">
+            <span class="rec"><i></i>REC <span id="cineTime">00:00</span></span>
+            <div class="hud-stats"><span>ALT <b id="hudAlt">120</b> м</span><span>SPD <b id="hudSpd">12</b> м/с</span></div>
+          </div>
+          <div class="hud-bottom">
+            <div class="hud-row hud-end">
+              <div class="cine-title">
+                <div id="cineName" class="cine-name">Алматы</div>
+                <div id="cineSub" class="cine-sub">Қала не елдің атын жазыңыз</div>
+              </div>
+              <div class="cine-aqi" id="cineAqi" hidden>AQI <b id="cineAqiVal">–</b> <span id="cineAqiLabel"></span></div>
+            </div>
+            <div class="cine-search">
+              <ul id="suggest" class="suggest" role="listbox" aria-label="Ұсыныстар" hidden></ul>
+              <form id="cityForm" role="search">
+                <input id="cityInput" name="city" value="Алматы" required autocomplete="off" placeholder="Қала не ел: Алматы, Лондон, Жапония…" aria-label="Қала не елдің атауы">
+                <button class="btn btn-primary" type="submit">Тексеру</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cine-bar">
+        <button class="cine-btn" type="button" id="cinePlay" aria-label="Бейнені тоқтату">❚❚</button>
+        <p id="aqiStatus" class="status" role="status" style="margin:0"></p>
+        <p class="cine-note" id="cineNote">Иллюстрациялық симуляция: смог пен түтін қалыңдығы нақты AQI-ға тәуелді.</p>
+      </div>
+    </section>
+
+    <div class="stack" style="margin-top:1.4rem">
+      <section class="card" aria-labelledby="aqiTitle" id="aqiCard">
+        <h2 id="aqiTitle">Ауа сапасы</h2>
+        <p class="muted" id="aqiHint">Жоғарыдағы іздеуге қала не елдің атын жазыңыз.</p>
+
+        <div id="aqiResult" hidden>
+          <div class="aqi-hero">
+            <div id="aqiNum" class="aqi-num">–</div>
+            <div>
+              <div id="aqiLabel" class="aqi-label"></div>
+              <div id="aqiPlace" class="muted"></div>
+            </div>
+          </div>
+          <div class="aqi-bar"><div id="aqiMarker" class="aqi-marker" style="left:0"></div></div>
+          <div id="pollutants" class="grid cols-4"></div>
+          <h3 style="margin-top:1.4rem">PM2.5 болжамы: келесі 48 сағат</h3>
+          <canvas id="pmChart" width="900" height="260" role="img" aria-label="PM2.5 болжамы"></canvas>
+          <p class="muted" style="margin-top:.6rem;font-size:.85rem">Тік сызық — қазіргі сәт. Түсі ДДҰ (24 сағ.) нормасына қатысты: жасыл ≤15, сары ≤35, қызғылт ≤55, қызыл &gt;55 мкг/м³.</p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="repTitle">
+        <h2 id="repTitle">Экологиялық бұзушылық туралы хабарлау</h2>
+        <form id="reportForm">
+          <div class="form-grid">
+            <label class="field"><span>Атыңыз</span><input name="author" maxlength="80" required></label>
+            <label class="field"><span>Орны (мекенжай немесе координата)</span><input id="repLocation" name="location" maxlength="160" required></label>
+            <label class="field"><span>Санат</span>
+              <select name="category" required>
+                <option value="waste">Қоқыс / полигон</option>
+                <option value="air">Ауа ластануы</option>
+                <option value="water">Су ластануы</option>
+                <option value="forest">Орман / жасыл желек</option>
+                <option value="noise">Шу</option>
+                <option value="other">Басқа</option>
+              </select>
+            </label>
+            <label class="field"><span>Қауіп деңгейі: <output id="sevOut">3</output> / 5</span><input type="range" name="severity" min="1" max="5" value="3" id="sev"></label>
+          </div>
+          <label class="field"><span>Сипаттама</span><textarea name="description" maxlength="2000" required></textarea></label>
+          <div class="row">
+            <button class="btn btn-signal" type="submit">Хабарлама жіберу</button>
+            <button class="btn btn-ghost" type="button" id="btnGeo">📍 Менің орным</button>
+          </div>
+          <p id="repStatus" class="status" role="status"></p>
+        </form>
+
+        <h3 style="margin-top:1.6rem">Соңғы хабарламалар</h3>
+        <div id="repList" class="report-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark"></span>EcoPlanet</a>
+          <p class="muted" style="margin-top:.6rem">© 2026 EcoPlanet — оқу жобасы: экология және қоршаған ортаны қорғау.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Төменгі мәзір">
+          <a href="globe.html">Жер шары</a>
+          <a href="monitoring.html">Мониторинг</a>
+          <a href="waste.html">Қалдықтар</a>
+        </nav>
+      </div>
+      <p>Деректер көздері: Open-Meteo (ауа райы, ауа сапасы, ERA5 климат тарихы), BigDataCloud, NOAA, WMO, World Bank.</p>
+    </div>
+  </footer>
+  <script src="js/common.js"></script>
+  <script src="js/drone.js"></script>
+  <script src="js/scene-city.js"></script>
+  <script src="js/scene-corridor.js"></script>
+  <script src="js/scene-router.js"></script>
+  <script src="js/city-video.js"></script>
+  <script src="js/monitoring.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
